@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Happy Birthday! ✨</title>
+
+  <!-- Fonts: Editorial Serif, Clean Sans, Handwritten Script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Global Ambient Night-Sky Starfield Canvas -->
+  <canvas id="starfield-canvas" aria-hidden="true"></canvas>
+
+  <!-- Global Celebration Overlay Canvas (Confetti & Floating Hearts) -->
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Music Control Pill (Visible after interaction or anytime) -->
+  <button
+    id="music-toggle"
+    class="music-pill"
+    type="button"
+    aria-label="Toggle background music"
+    aria-pressed="false"
+  >
+    <span class="music-bars" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </span>
+    <span class="music-label" id="music-status-label">Play Music</span>
+  </button>
+  <audio id="bg-music" loop preload="auto"></audio>
+
+  <!-- ========================================================
+       OPENING SCREEN
+       ======================================================== -->
+  <section id="opening-screen" class="opening-screen" aria-label="Birthday Surprise Intro">
+    <div class="opening-aurora opening-aurora-1" aria-hidden="true"></div>
+    <div class="opening-aurora opening-aurora-2" aria-hidden="true"></div>
+
+    <div class="opening-content">
+      <p class="opening-eyebrow" id="opening-tagline">Written in starlight, crafted just for you</p>
+      <h1 class="opening-title" id="opening-headline">
+        Something Special Awaits You...
+      </h1>
+      <div class="opening-divider" aria-hidden="true">
+        <span></span><i data-lucide="sparkles"></i><span></span>
+      </div>
+      <button id="open-surprise-btn" class="btn-cinematic" type="button">
+        <span class="btn-glow" aria-hidden="true"></span>
+        <span class="btn-text" id="opening-btn-text">Open Your Surprise ❤️</span>
+      </button>
+      <p class="opening-hint">Turn on sound for the full experience</p>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       MAIN BIRTHDAY EXPERIENCE
+       ======================================================== -->
+  <main id="experience-main" class="experience-main is-locked" aria-hidden="true">
+
+    <!-- 1. Hero Birthday Celebration -->
+    <section id="hero-section" class="section hero-section">
+      <div class="hero-halo" aria-hidden="true"></div>
+      <div class="container hero-container">
+        <span class="pill-badge hero-reveal">
+          <i data-lucide="sparkles" class="icon-sm"></i>
+          <span id="hero-name-badge">Celebrating You</span>
+        </span>
+
+        <h1 class="hero-heading hero-reveal" id="hero-heading">
+          HAPPY BIRTHDAY! 🎂
+        </h1>
+
+        <p class="hero-name-script hero-reveal" id="hero-name-display">
+          Dear Suchi
+        </p>
+
+        <p class="hero-subheading hero-reveal" id="hero-subheading">
+          Celebrating your radiant smile, your warmth, and every unforgettable moment you bring into the world.
+        </p>
+
+        <div class="hero-scroll-cue hero-reveal" aria-hidden="true">
+          <span>Scroll to explore</span>
+          <div class="scroll-line"><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Featured Animated Starlight Portrait -->
+    <section id="spotlight-section" class="section spotlight-section">
+      <div class="container container-narrow">
+        <header class="section-header">
+          <p class="section-eyebrow" id="spotlight-eyebrow">A Special Tribute</p>
+          <h2 class="section-title" id="spotlight-title">Shining In Starlight ✨</h2>
+          <p class="section-subtitle" id="spotlight-subtitle">
+            Your natural warmth and smile, framed in soft golden light.
+          </p>
+        </header>
+
+        <div class="spotlight-stage">
+          <div class="spotlight-aura" aria-hidden="true"></div>
+          <div class="spotlight-orbit spotlight-orbit-1" aria-hidden="true"><span></span></div>
+          <div class="spotlight-orbit spotlight-orbit-2" aria-hidden="true"><span></span></div>
+
+          <figure class="spotlight-frame" id="spotlight-frame">
+            <div class="spotlight-photo-wrap">
+              <img
+                id="spotlight-photo"
+                src="assets/images/memory-3.jpg"
+                alt="Suchitra smiling warmly"
+              />
+              <div class="spotlight-sheen" aria-hidden="true"></div>
+            </div>
+            <figcaption class="spotlight-caption" id="spotlight-caption">
+              Happy Birthday, Suchitra — keep glowing, Suchi ❤️
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Birthday Memory Section ("Beautiful Memories ✨") -->
+    <section id="memories-section" class="section memories-section">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-eyebrow">Captured Moments</p>
+          <h2 class="section-title" id="memories-title">Beautiful Memories ✨</h2>
+          <p class="section-subtitle" id="memories-subtitle">
+            Four captured moments, each framed in its own mood — click any memory to view it up close.
+          </p>
+        </header>
+
+        <div class="memories-grid" id="memories-grid">
+          <!-- Populated cleanly via JS with 4 distinct artistic card styles -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Personal Handwritten Birthday Message -->
+    <section id="letter-section" class="section letter-section">
+      <div class="container container-narrow">
+        <header class="section-header">
+          <p class="section-eyebrow">Heartfelt Words</p>
+          <h2 class="section-title" id="letter-title">A Note From The Heart 💌</h2>
+        </header>
+
+        <article class="letter-card">
+          <div class="letter-wax-seal" aria-hidden="true">❤️</div>
+          <p class="letter-salutation" id="letter-salutation">Dearest Suchi,</p>
+          <p class="letter-body">
+            <span id="typewriter-text"></span><span class="typewriter-cursor" aria-hidden="true">|</span>
+          </p>
+          <p class="letter-signoff" id="letter-signoff">Always wishing you the brightest skies ✨</p>
+
+          <div class="letter-actions">
+            <button id="replay-letter-btn" class="btn-ghost" type="button">
+              <i data-lucide="refresh-cw" class="icon-sm"></i>
+              <span>Replay Letter</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Interactive Birthday Surprise (Cake, Candles, Confetti & Extra Surprise) -->
+    <section id="surprise-section" class="section surprise-section">
+      <div class="container container-narrow">
+        <header class="section-header">
+          <p class="section-eyebrow">Celebrate &amp; Wish</p>
+          <h2 class="section-title" id="cake-title">Make A Birthday Wish 🕯️</h2>
+          <p class="section-subtitle" id="cake-instruction">
+            Click each flickering candle to blow it out (or blow them all together).
+          </p>
+        </header>
+
+        <div class="cake-stage">
+          <div class="cake-glow" aria-hidden="true"></div>
+
+          <!-- Interactive Multi-Tier Cake with 5 Clickable Candles -->
+          <div class="birthday-cake" id="birthday-cake" role="group" aria-label="Interactive birthday cake with 5 candles">
+            <div class="candles-row" id="candles-row">
+              <!-- 5 interactive candles generated by JS -->
+            </div>
+            <div class="cake-tier cake-tier-top">
+              <div class="icing-drips">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="cake-pearls"></div>
+            </div>
+            <div class="cake-tier cake-tier-bottom">
+              <div class="icing-drips icing-drips-wide">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="cake-ribbon"></div>
+            </div>
+            <div class="cake-plate"></div>
+          </div>
+
+          <p class="candles-status" id="candles-status">5 candles glowing — make a wish and tap them!</p>
+
+          <div class="cake-actions">
+            <button id="blow-all-btn" class="btn-secondary" type="button">
+              <i data-lucide="wind" class="icon-sm"></i>
+              <span>Blow Out All Candles</span>
+            </button>
+            <button id="relight-btn" class="btn-ghost" type="button">
+              <i data-lucide="flame" class="icon-sm"></i>
+              <span>Relight Candles</span>
+            </button>
+          </div>
+
+          <div class="extra-surprise-trigger">
+            <button id="surprise-reveal-btn" class="btn-cinematic btn-surprise" type="button">
+              <span class="btn-glow" aria-hidden="true"></span>
+              <span class="btn-text" id="surprise-btn-text">Reveal Your Surprise ✨</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Final Closing Screen -->
+    <footer id="closing-section" class="section closing-section">
+      <div class="closing-aurora" aria-hidden="true"></div>
+      <div class="container container-narrow closing-content">
+        <div class="closing-heart-emblem" aria-hidden="true">✨❤️✨</div>
+        <blockquote class="closing-message" id="closing-message">
+          May your life always be filled with happiness, laughter and unforgettable moments. ❤️
+        </blockquote>
+        <p class="closing-signature" id="closing-signature">Made With Love ❤️</p>
+        <button id="replay-experience-btn" class="btn-ghost closing-replay" type="button">
+          <i data-lucide="arrow-up" class="icon-sm"></i>
+          <span>Back To Top</span>
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Lightbox Modal for Viewing Memories Full Size -->
+  <div id="lightbox-modal" class="modal-backdrop" hidden aria-modal="true" role="dialog" aria-label="Memory Photo Viewer">
+    <div class="lightbox-dialog">
+      <button id="lightbox-close" class="modal-close" type="button" aria-label="Close photo viewer">
+        <i data-lucide="x"></i>
+      </button>
+      <button id="lightbox-prev" class="lightbox-nav lightbox-prev" type="button" aria-label="Previous photo">
+        <i data-lucide="chevron-left"></i>
+      </button>
+      <figure class="lightbox-figure">
+        <img id="lightbox-img" src="" alt="" />
+        <figcaption id="lightbox-caption"></figcaption>
+      </figure>
+      <button id="lightbox-next" class="lightbox-nav lightbox-next" type="button" aria-label="Next photo">
+        <i data-lucide="chevron-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Extra Surprise Personalized Message Modal -->
+  <div id="surprise-modal" class="modal-backdrop" hidden aria-modal="true" role="dialog" aria-label="Special Birthday Surprise Message">
+    <div class="surprise-dialog">
+      <button id="surprise-modal-close" class="modal-close" type="button" aria-label="Close surprise message">
+        <i data-lucide="x"></i>
+      </button>
+      <div class="surprise-dialog-badge">✨ Special Birthday Wish ✨</div>
+      <h3 class="surprise-dialog-title" id="extra-surprise-title">Just For You ❤️</h3>
+      <p class="surprise-dialog-body" id="extra-surprise-body"></p>
+    </div>
+  </div>
+
+  <!-- Scripts: GSAP + ScrollTrigger, Lucide Icons, App Modules -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <script src="js/config.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
