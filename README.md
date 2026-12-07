@@ -10,7 +10,7 @@ A lightweight, cinematic birthday experience built with HTML5, CSS3, Vanilla Jav
 - `js/particles.js` — Night-sky starfield, sparkles, confetti, and floating hearts
 - `js/main.js` — GSAP animations, spotlight parallax, typewriter letter, 3D tilt, interactive candles, music fade-in/out, and modals
 - `assets/images/` — Your four photographs (`memory-1.jpg` to `memory-4.jpg`)
-- `assets/audio/` — Local background music file (`birthday-music.wav`)
+- `assets/audio/` — Local background music file (`birthday-music.m4a`)
 
 ---
 

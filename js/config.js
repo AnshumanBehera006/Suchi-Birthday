@@ -82,9 +82,9 @@ window.BIRTHDAY_CONFIG = {
   extraSurpriseMessage:
     "Dear Suchitra, may this new year of your life bring calm mornings, wild laughter, dreams turning real, and reasons to smile wider every single day. Keep being the wonderful Suchi you are — you deserve every bit of magic coming your way.",
 
-  // Background Music (local file — replace with your own .mp3 or .wav)
+  // Background Music (local file — replace with your own .mp3, .m4a, or .wav)
   music: {
-    src: "assets/audio/birthday-music.wav",
+    src: "assets/audio/birthday-music.m4a",
     title: "Birthday Starlight (Music Box)",
     maxVolume: 0.55,
   },
